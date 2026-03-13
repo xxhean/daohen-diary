@@ -1,0 +1,43 @@
+<navigation-bar title="我的" back="{{false}}" color="#1f3526" background="#f6f1e8"></navigation-bar>
+
+<view class="page">
+  <view wx:if="{{overWarning}}" class="warning-banner">本地存储已达到预警线，建议立即导出备份。</view>
+
+  <view class="profile-card">
+    <view class="profile-title">本地的日记，本地保存。</view>
+    <view class="profile-subtitle">设置、说明、反馈与备份都在这里。</view>
+  </view>
+
+  <view class="section-group">
+    <view class="group-title">数据与备份</view>
+    <view class="section">
+      <view class="section-title">备份与恢复</view>
+      <view class="meta">本地数据：{{storageKbText}} KB</view>
+      <view class="risk-note">恢复会覆盖当前本地数据。</view>
+      <button class="primary-button" bindtap="exportBackup">导出备份</button>
+      <button class="secondary-button caution-button" bindtap="importBackup">恢复备份</button>
+    </view>
+  </view>
+
+  <view class="section-group">
+    <view class="group-title">AI 鼓励</view>
+    <view class="section">
+      <view class="switch-row">
+        <text class="section-title">开启 AI 鼓励</text>
+        <switch checked="{{aiEnabled}}" color="#3f7750" bindchange="toggleAI" />
+      </view>
+      <view class="meta">开启后，保存日记时会收到一句简短鼓励。</view>
+      <view class="ai-quote">“你已经认真看见了自己，这一点本身就很珍贵。”</view>
+    </view>
+  </view>
+
+  <view class="section-group">
+    <view class="group-title">帮助与反馈</view>
+    <view class="section">
+      <button class="menu-button" bindtap="showAbout">使用说明</button>
+      <button class="menu-button" bindtap="showFeedback">反馈</button>
+    </view>
+  </view>
+</view>
+
+<bottom-nav current="mine"></bottom-nav>

@@ -1,0 +1,103 @@
+page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f6f1e8 0%, #ede5d5 100%);
+}
+
+.page {
+  padding: 24rpx 24rpx 180rpx;
+}
+
+.section-group {
+  margin-bottom: 20rpx;
+}
+
+.group-title {
+  margin-bottom: 12rpx;
+  padding-left: 8rpx;
+  font-size: 22rpx;
+  letter-spacing: 0.08em;
+  color: #6c7669;
+}
+
+.warning-banner,
+.profile-card,
+.section {
+  border-radius: 28rpx;
+}
+
+.warning-banner {
+  margin-bottom: 20rpx;
+  padding: 18rpx 24rpx;
+  background: #f7dfa1;
+  color: #815c00;
+  font-size: 24rpx;
+}
+
+.profile-card,
+.section {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  background: rgba(255, 252, 247, 0.96);
+  box-shadow: 0 16rpx 44rpx rgba(54, 67, 46, 0.08);
+}
+
+.profile-title,
+.section-title {
+  font-family: "Noto Serif SC", serif;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #233126;
+}
+
+.profile-subtitle,
+.meta,
+.risk-note {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #6c7669;
+}
+
+.risk-note {
+  color: #8a5f10;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.primary-button,
+.secondary-button,
+.menu-button {
+  margin-top: 14rpx;
+  border: none;
+  border-radius: 999rpx;
+}
+
+.primary-button {
+  background: #2f5637;
+  color: #f7f4ec;
+}
+
+.secondary-button,
+.menu-button {
+  background: #e7ece2;
+  color: #304136;
+}
+
+.caution-button {
+  background: transparent;
+  color: #6f746b;
+  box-shadow: inset 0 0 0 2rpx #cfd6ca;
+}
+
+.ai-quote {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #60715f;
+  font-style: italic;
+}

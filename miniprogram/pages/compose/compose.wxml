@@ -1,0 +1,27 @@
+<navigation-bar title="记录今日道痕" color="#1f3526" background="#f6f1e8"></navigation-bar>
+
+<view class="page">
+  <view class="top-card">
+    <view class="top-title">{{logicalToday}}</view>
+    <view class="top-subtitle">这里只记录今天的内容，过去日期仅可阅读。</view>
+  </view>
+
+  <view class="question-card">
+    <view class="progress">问题 {{currentQuestion + 1}} / 7</view>
+    <view class="question-title">{{questions[currentQuestion]}}</view>
+    <textarea
+      class="answer-box"
+      maxlength="-1"
+      auto-height
+      placeholder="写下此刻最诚实的回答"
+      data-index="{{currentQuestion}}"
+      value="{{answers[currentQuestion]}}"
+      bindinput="inputAnswer"
+    ></textarea>
+    <view class="actions">
+      <button class="secondary-button" bindtap="goPrev" disabled="{{currentQuestion === 0}}">上一问</button>
+      <button wx:if="{{currentQuestion < 6}}" class="primary-button" bindtap="goNext">下一问</button>
+      <button wx:else class="primary-button" loading="{{isSubmitting}}" bindtap="submitEntry">完成并保存</button>
+    </view>
+  </view>
+</view>

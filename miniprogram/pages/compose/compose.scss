@@ -1,0 +1,85 @@
+page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(222, 236, 214, 0.7), transparent 32%),
+    #f7f3ea;
+}
+
+.page {
+  padding: 24rpx;
+}
+
+.top-card,
+.question-card {
+  padding: 30rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 252, 247, 0.96);
+  box-shadow: 0 18rpx 48rpx rgba(54, 67, 46, 0.08);
+}
+
+.top-title {
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.top-subtitle {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #637260;
+}
+
+.field-label,
+.progress {
+  font-size: 24rpx;
+  color: #6b7669;
+}
+
+.answer-box {
+  width: 100%;
+  margin-top: 10rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 24rpx;
+  background: #eff3eb;
+  box-sizing: border-box;
+}
+
+.question-card {
+  margin-top: 24rpx;
+}
+
+.question-title {
+  margin-top: 18rpx;
+  font-size: 36rpx;
+  line-height: 1.5;
+  color: #213122;
+}
+
+.answer-box {
+  min-height: 320rpx;
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.primary-button,
+.secondary-button {
+  flex: 1;
+  border: none;
+  border-radius: 999rpx;
+}
+
+.primary-button {
+  background: #2d5336;
+  color: #f6f3eb;
+}
+
+.secondary-button {
+  background: #e8ede3;
+  color: #304035;
+}

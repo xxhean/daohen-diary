@@ -1,0 +1,43 @@
+<navigation-bar title="日记" back="{{false}}" color="#1f3526" background="#f6f1e8"></navigation-bar>
+
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">今天的道痕，只写给今天。</view>
+    <view class="hero-date">{{todayLabel}}</view>
+    <view class="hero-stats">
+      <view class="stat-card">
+        <text class="stat-value">{{streakDays}}</text>
+        <text class="stat-label">连续天数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{totalDiaryCount}}</text>
+        <text class="stat-label">累计记录</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{totalEntries}}</text>
+        <text class="stat-label">今日条数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="timeline-section">
+    <view class="section-title">今日记录</view>
+    <view wx:if="{{!hasEntries}}" class="empty-card">
+      <view class="empty-title">今天还没有留下道痕。</view>
+      <view class="empty-text">这里只记录今天，过去日期仅可阅读。</view>
+      <view class="empty-text">一天可以记录多次。</view>
+    </view>
+    <view wx:for="{{todayEntries}}" wx:key="id" class="entry-card">
+      <view class="entry-head">
+        <text class="entry-time">{{item.time}}</text>
+      </view>
+      <view class="entry-summary">{{item.summary}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="action-zone">
+  <button class="fab" bindtap="openCompose">记录今日道痕</button>
+</view>
+
+<bottom-nav current="diary"></bottom-nav>

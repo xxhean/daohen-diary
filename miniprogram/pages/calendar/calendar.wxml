@@ -1,0 +1,61 @@
+<navigation-bar title="日历" back="{{false}}" color="#1f3526" background="#f6f1e8"></navigation-bar>
+
+<view class="page">
+  <view wx:if="{{storageWarning}}" class="storage-warning">
+    本地数据已接近 8MB，建议尽快导出备份。
+  </view>
+
+  <view class="calendar-card" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+    <view class="calendar-header">
+      <view class="month-action" bindtap="goPrevMonth">‹ 上月</view>
+      <view class="month-label">{{monthLabel}}</view>
+      <view class="month-action month-action-right" bindtap="goNextMonth">下月 ›</view>
+    </view>
+    <view class="weekday-row">
+      <text wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="calendar-grid">
+      <view
+        wx:for="{{calendarCells}}"
+        wx:key="key"
+        class="calendar-cell {{item.inMonth ? '' : 'muted'}} {{item.isSelected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}"
+        data-date="{{item.date}}"
+        data-active="{{item.inMonth}}"
+        bindtap="selectDate"
+      >
+        <text class="day-number">{{item.dayNumber}}</text>
+        <view wx:if="{{item.entryCount > 0}}" class="dot-row">
+          <view class="heat-dot"></view>
+          <view wx:if="{{item.entryCount > 1}}" class="heat-dot"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section">
+    <view class="section-title">{{selectedDateLabel}}</view>
+    <view wx:if="{{!hasSelectedEntries}}" class="empty-card">
+      这一天还没有留下道痕。
+    </view>
+    <view wx:for="{{selectedEntries}}" wx:key="id" class="entry-card">
+      <view class="entry-head">
+        <text class="entry-time">{{item.time}}</text>
+      </view>
+
+      <view wx:if="{{!item.expanded}}" class="entry-preview">
+        <view class="preview-text">{{item.preview}}</view>
+        <button class="text-button" data-id="{{item.id}}" bindtap="toggleEntry">展开</button>
+      </view>
+
+      <view wx:else class="entry-detail">
+        <view wx:for="{{item.qaItems}}" wx:key="key" class="qa-item">
+          <view class="qa-question">{{item.question}}</view>
+          <view class="qa-answer">{{item.answer}}</view>
+        </view>
+        <button class="text-button" data-id="{{item.id}}" bindtap="toggleEntry">收起</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<bottom-nav current="calendar"></bottom-nav>

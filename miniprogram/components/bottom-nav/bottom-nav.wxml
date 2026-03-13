@@ -1,0 +1,25 @@
+<view class="bottom-nav">
+  <view class="tab {{current === 'diary' ? 'active' : ''}}" data-tab="diary" bindtap="goTab">
+    <view class="icon icon-book">
+      <view class="book-left"></view>
+      <view class="book-right"></view>
+    </view>
+    <text class="label">日记</text>
+  </view>
+
+  <view class="tab {{current === 'calendar' ? 'active' : ''}}" data-tab="calendar" bindtap="goTab">
+    <view class="icon icon-calendar">
+      <view class="cal-top"></view>
+      <view class="cal-grid"></view>
+    </view>
+    <text class="label">日历</text>
+  </view>
+
+  <view class="tab {{current === 'mine' ? 'active' : ''}}" data-tab="mine" bindtap="goTab">
+    <view class="icon icon-user">
+      <view class="user-head"></view>
+      <view class="user-body"></view>
+    </view>
+    <text class="label">我的</text>
+  </view>
+</view>
